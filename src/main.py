@@ -31,6 +31,10 @@ def generate_data_directory(postfix:str) -> str:
     mkdir(data_dir)
     return data_dir
 
+def create_tmp_dir():
+    if not os.path.exists(TMP_DIR):
+        mkdir(TMP_DIR)
+        
 ### VIDEO FUNCTIONS ###
 
 def get_video_duration(video_filepath:str) -> dict:
@@ -132,6 +136,7 @@ def extract_data_from_video(video_filename:str):
     generate_transcript(video_filepath=video_filepath, data_directory=data_directory)
 
 def extract_data():
+    create_tmp_dir()
     video_files = get_video_files_to_process()
     for video_filename in video_files:
         extract_data_from_video(video_filename=video_filename)
